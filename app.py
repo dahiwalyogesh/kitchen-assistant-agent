@@ -26,7 +26,7 @@ if question:
 
     with st.chat_message("assistant"):
         with st.spinner("Checking the kitchen..."):
-            answer, steps = ask_kitchen(question)
+            answer, steps = ask_kitchen(st.session_state.messages)
         st.markdown(answer)
         show_steps(steps)
     st.session_state.messages.append({"role": "assistant", "content": answer, "steps": steps})

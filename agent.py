@@ -70,8 +70,8 @@ def run_tool(name, inputs):
     return check_stock(**inputs)
   return "Error: unknow tool"
 # the agent
-def ask_kitchen(question, max_round= 5):
-  messages = [{"role":"user", "content":question}]
+def ask_kitchen(history, max_round= 5):
+  messages = [{"role":m["role"], "content":m["content"]} for m in history]
   steps = []
   for round_number in range(1, max_round + 1):
     response = client.messages.create(
@@ -90,6 +90,7 @@ def ask_kitchen(question, max_round= 5):
     messages.append({"role":"user", "content":results})
   return "Sorry, that took to many step.", steps
 if __name__ == "__main__":
-  answer, steps = ask_kitchen("Recipe for 4 uses 200g butter. how much for 10, in ounces")
+  history = [{"role":"user", "content":"Recipe for 4 uses 200 g butter. how much for 10?"}]
+  answer, steps = ask_kitchen(history)
   print(steps)
   print(answer)
