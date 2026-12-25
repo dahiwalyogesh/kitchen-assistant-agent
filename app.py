@@ -1,5 +1,5 @@
 import streamlit as st
-from agent import ask_kitchen
+from langchain_agent import ask_kitchen
 
 st.title("👨‍🍳 Kitchen Assistant Agent")
 st.write("I can scale recipes, convert units and check stock.")
